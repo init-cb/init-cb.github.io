@@ -7,6 +7,7 @@
 
 # Site Settings
 title                    : "Bo Cao"
+url                      : "https://init-cb.github.io"
 description              : "Ph.D. student at Fuwai Hospital working on multimodal learning for cardiac MRI and clinical reporting."
 repository               : "init-cb/init-cb.github.io"
 google_scholar_stats_use_cdn : true
@@ -28,7 +29,7 @@ author:
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=dolRmMkAAAAJ"
-  email            : "init_cb@163.com"
+  email            :
   researchgate     :  # e.g., "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :

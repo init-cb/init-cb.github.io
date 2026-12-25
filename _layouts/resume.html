@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{% assign lang = page.lang | split: '-' | first %}
+<header class="resume-header" id="resume">
+  <div class="resume-heading">
+    {% if lang == 'zh' %}
+      <h1><span lang="zh-CN">曹波</span> <span lang="en">Bo Cao</span></h1>
+    {% else %}
+      <h1><span lang="en">Bo Cao</span> <span lang="zh-CN">曹波</span></h1>
+    {% endif %}
+    <div class="resume-tools">
+      <nav class="glass-switch" aria-label="{{ page.language_label }}">
+        <a href="{{ '/resume/' | relative_url }}" lang="en" hreflang="en"{% if lang == 'en' %} aria-current="page"{% endif %}>English</a>
+        <a href="{{ '/resume/zh/' | relative_url }}" lang="zh-CN" hreflang="zh-CN"{% if lang == 'zh' %} aria-current="page"{% endif %}>中文</a>
+      </nav>
+      <a class="resume-download" href="{{ '/files/bo-cao-resume-' | append: lang | append: '.pdf' | relative_url }}" download>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </svg>
+        {{ page.download }}
+      </a>
+    </div>
+    <a class="resume-print-link" href="https://init-cb.github.io/">init-cb.github.io</a>
+  </div>
+</header>
+
+<section class="resume-section" id="overview">
+  <div class="section-heading"><h2>{{ page.overview }}</h2></div>
+  {{ content }}
+</section>
+
+{% for section in site.data.resume %}
+  <section class="resume-section" id="{{ section.id }}">
+    <div class="section-heading">
+      <h2>{{ section.heading[lang] }}</h2>
+      {% if section.id == 'papers' %}
+        <a href="{{ site.author.googlescholar }}" lang="en">Google Scholar</a>
+      {% endif %}
+    </div>
+    {% if section.items %}
+      {% include resume-entries.html section=section lang=lang %}
+    {% else %}
+      <ul class="resume-list">
+        {% for row in section.rows %}
+          <li>
+            <span{% if row.lang %} lang="{{ row.lang }}"{% endif %}>
+              {% if row.authors %}<span class="resume-authors">{{ row.authors[lang] | default: row.authors }}</span>{% endif %}
+              {% assign title = row.title[lang] | default: row.title %}
+              {% if row.url %}<a href="{{ row.url }}">{{ title | escape }}</a>{% else %}{{ title | escape }}{% endif %}
+            </span>
+            <span class="resume-date">
+              {{ row.label[lang] | default: row.label }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endfor %}
+<footer class="home-footer">
+  <a href="#resume" class="back-to-top">{{ page.back }}</a>
+</footer>

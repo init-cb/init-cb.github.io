@@ -1,0 +1,17 @@
+{% for item in include.section.items %}
+  {% assign entry = item[include.lang] %}
+  <article class="resume-entry">
+    <div class="resume-heading">
+      <h3>{{ entry.title | escape }}</h3>
+      <span class="resume-date">{{ item.date }}{% if item.expected %} {{ item.expected[include.lang] }}{% endif %}</span>
+    </div>
+    {% if entry.role %}<p class="resume-role">{{ entry.role | escape }}</p>{% endif %}
+    {% if include.section.numbered and entry.notes.size > 1 %}
+      <ol>
+        {% for note in entry.notes %}<li>{{ note | escape }}</li>{% endfor %}
+      </ol>
+    {% else %}
+      {% for note in entry.notes %}<p>{{ note | escape }}</p>{% endfor %}
+    {% endif %}
+  </article>
+{% endfor %}

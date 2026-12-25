@@ -1,0 +1,246 @@
+# The homepage uses only the internship dates and short home entries.
+# The en and zh fields contain the complete resume text.
+# Print each page to files/bo-cao-resume-{en,zh}.pdf after editing (A4, no browser headers).
+- id: education
+  heading: { en: Education, zh: 教育经历 }
+  items:
+    - date: "2025.09 – 2028.06"
+      expected: { en: "(expected)", zh: "（预计）" }
+      zh:
+        title: 北京协和医学院（中国医学科学院/清华大学医学部）
+        role: 博士 · 阜外医院 · 生物医学工程 · 北京
+        notes:
+          - 导师：陆敏杰 教授
+          - 研究方向：视觉语言大模型
+      en:
+        title: Peking Union Medical College (Chinese Academy of Medical Sciences / Tsinghua University School of Medicine)
+        role: Ph.D. in Biomedical Engineering · Fuwai Hospital, Beijing
+        notes:
+          - Advised by Prof. Minjie Lu
+          - Research focus on large vision-language models
+    - date: "2022.09 – 2025.06"
+      zh:
+        title: 首都医科大学
+        role: 硕士 · 宣武医院 · 生物医学工程 · 北京
+        notes:
+          - 导师：卢洁 教授
+          - 研究方向：计算机视觉、多模态知识蒸馏
+          - 荣誉：优秀毕业生（2025）校级/专项奖学金（2022、2023、2024）
+      en:
+        title: Capital Medical University
+        role: M.Eng. in Biomedical Engineering · Xuanwu Hospital, Beijing
+        notes:
+          - Advised by Prof. Jie Lu
+          - Research focus on computer vision and multimodal knowledge distillation
+          - Outstanding Graduate (2025) and recipient of university and special scholarships (2022, 2023 and 2024)
+    - date: "2018.09 – 2022.06"
+      zh:
+        title: 重庆理工大学
+        role: 本科 · 两江人工智能学院 · 软件工程 · 重庆
+        notes:
+          - 荣誉：校级奖学金（2021）
+          - 英语：CET-6
+      en:
+        title: Chongqing University of Technology
+        role: B.Eng. in Software Engineering · Liangjiang School of Artificial Intelligence, Chongqing
+        notes:
+          - University scholarship (2021)
+          - College English Test, Band 6 (CET-6)
+
+- id: internships
+  heading: { en: Internships, zh: 实习经历 }
+  numbered: true
+  items:
+    - date: "2026.09 – 2026.11"
+      home:
+        company: Anker Innovations
+        role: Algorithm Engineering Intern
+        focus: Evaluated a sleep coaching agent and distilled physiological signal models for wearables.
+      zh:
+        title: 安克创新科技股份有限公司（Anker Innovation Technology Co., Ltd）
+        role: 算法工程师 · 2023实验室
+        notes:
+          - 面向端侧智能穿戴设备，负责睡眠健康任务Agent端侧应用测评与harness开发，在多模态睡眠数据来源（雷达信号、智能穿戴）的支撑下实现Agent引导的睡眠认知重构、行为干预、自动化等真实场景下的CBT-I分析等任务，通过拓展ReAct与Agent路由调度能力与安全边界提升系统效率与稳定性。
+          - 面向端侧智能穿戴设备，负责PPG\IMU生理信号任务基础模型算法小型化蒸馏项目。采用多阶段（旁路、LoRA、频时分离等）、多任务（心率回归、搏峰定位、睡眠分期等）协同算法，将以大型多模态模型（>5M）蒸馏至<1.5M尺度。蒸馏后多任务协同指标（mae<1.5、acc>0.9、f1>0.9等）维持基础模型水平，掉点项1~3%以内，部分项超过教师模型。设计网络容器内的分块pread+fadvise页缓存与块级采样弥合JuiceFS网络盘读写以加速训练。
+      en:
+        title: Anker Innovation Technology Co., Ltd
+        role: Algorithm Engineering Intern · 2023 Lab
+        notes:
+          - Evaluated an on-device sleep health agent for smart wearables and developed its evaluation harness. Used multimodal sleep data from radar signals and wearable devices to implement analyses for cognitive behavioral therapy for insomnia (CBT-I) in real-world scenarios, including agent-guided cognitive restructuring, behavioral interventions and automation. Extended the ReAct framework, expanded agent routing and scheduling capabilities, and refined safety boundaries to improve system efficiency and stability.
+          - Was responsible for compressing and distilling an on-device foundation model that processes photoplethysmography (PPG) and inertial measurement unit (IMU) signals on smart wearables. Combined multiple stages (bypass branches, LoRA and frequency–time separation) with joint training on heart rate regression, pulse peak localization and sleep staging. Distilled a multimodal model with >5M parameters to <1.5M parameters. Multi-task performance remained at the foundation model’s level (MAE <1.5, accuracy >0.9 and F1 >0.9). Metrics that declined fell by 1–3%, and some exceeded the teacher model’s performance. Designed a page-caching scheme using chunked pread and fadvise calls inside the networked container, together with block-level sampling, to reduce the impact of JuiceFS network storage I/O on training speed.
+    - date: "2026.01 – 2026.06"
+      home:
+        company: Keya Medical
+        role: Algorithm Engineering Intern
+        focus: Worked on coronary artery segmentation and CT-FFR prediction from 3D scans.
+      zh:
+        title: 科亚医疗科技有限公司
+        role: 算法工程师
+        notes:
+          - 面向 CT-FFR工业场景，基于>10万例私有 3D CTA 数据，参与构建数据预处理、模型训练与评测的完整 pipeline，支持医疗垂域视觉基础模型从零训练。
+          - 围绕冠脉相关分割与数值回归任务，推动视觉基础模型在真实线上业务中的落地应用。通过针对冠脉拓扑loss优化，分支分割与ffr回归任务中分别提升3~4%。
+      en:
+        title: Keya Medical Technology Co., Ltd.
+        role: Algorithm Engineering Intern
+        notes:
+          - Helped build the complete data preprocessing, model training and evaluation pipeline for an industrial CT-derived fractional flow reserve (CT-FFR) application. Used a proprietary dataset of more than 100,000 3D CT angiography (CTA) studies to support training a medical vision foundation model from scratch.
+          - Helped deploy the vision foundation model in production for coronary artery segmentation and numerical regression. Optimized the loss function to account for coronary artery topology, improving coronary branch segmentation and FFR regression by 3–4% each.
+    - date: "2025.05 – 2025.09"
+      home:
+        company: TowardPi
+        role: LLM Algorithm Engineering Intern
+        focus: Deployed vision-language models on clinical devices and refined an ophthalmology assistant.
+      zh:
+        title: 图湃（北京）医疗科技有限公司
+        role: 大模型算法工程师
+        notes:
+          - 基于vLLM完成 Qwen/ MedGemma 等视觉语言模型在临床边缘设备侧的本地化部署与推理优化，提升模型在医疗场景中的可用性与响应效率。
+          - 参与眼科问诊Agent/工作流优化，围绕 Prompt设计、RAG知识注入、流程编排提升模型在垂域问答与辅助诊断中的稳定性。
+          - 基于SFT+DPO进行gemma量化模型微调。
+      en:
+        title: TowardPi (Beijing) Medical Technology Co., Ltd.
+        role: Large Language Model Algorithm Engineering Intern
+        notes:
+          - Used vLLM to deploy vision-language models including Qwen and MedGemma locally on clinical edge devices and optimize inference, improving usability and response times in medical settings.
+          - Helped refine an ophthalmology consultation agent and its workflows. Improved the consistency of domain-specific question answering and diagnostic assistance through prompt design, knowledge integration via retrieval-augmented generation (RAG) and workflow orchestration.
+          - Fine-tuned a quantized Gemma model using supervised fine-tuning (SFT) and direct preference optimization (DPO).
+    - date: "2023.09 – 2024.03"
+      home:
+        company: United Imaging Research
+        role: Algorithm Engineering Intern
+        focus: Used multimodal knowledge distillation to assess carotid plaque vulnerability on MRI.
+      zh:
+        title: 北京联影智能影像技术研究院
+        role: 算法工程师
+        notes:
+          - 基于国自然项目，开展跨模态图像配准、病灶分割及 3D MRI 复杂颈动脉病灶配准、诊断模型研发。结合变分推理与相似度对比学习，设计了用于斑块易损性诊断的新型多层蒸馏策略，实现诊断ACC提升>1%，ROC提升>3%；
+      en:
+        title: Beijing United Imaging Research Institute of Intelligent Imaging Technology
+        role: Algorithm Engineering Intern
+        notes:
+          - Worked on a project funded by the National Natural Science Foundation of China. Developed methods for cross-modal image registration and lesion segmentation, as well as models for registering and diagnosing complex carotid artery lesions in 3D MRI. Combined variational inference and similarity-based contrastive learning to design a new multilevel distillation strategy for diagnosing plaque vulnerability. Diagnostic accuracy (ACC) improved by >1% and the ROC metric by >3%.
+
+- id: projects
+  heading: { en: Major projects, zh: 主要项目 }
+  items:
+    - date: "2026"
+      zh:
+        title: "AgentSleep: 多模态生理场景下的睡眠分析与干预Agent"
+        notes:
+          - ①面向慢性失眠人群的CBT-I数字疗法产品需求，以PPG/IMU生理信号+毫米波雷达无感监测多源数据为支撑，实现Agent引导的睡眠认知重构、行为干预、自动化睡眠改良等任务。
+          - ②Agent系统基于PHA（ReAct）架构扩展。多种数据引擎工具静态注册+DSML协议管理，长程记忆（基线、历史偏离、RAG命中、长期睡眠日记等）与短程上下文（睡眠日记近况）通过权重采样拼接召回，外部离线冷存储。
+          - ③基于文献考证、权威指南与解读设计业务内容需求，以Agent能力供给前台睡眠建议、失眠分型诊断、行为干预等依从场景。
+      en:
+        title: "AgentSleep: An agent for sleep analysis and intervention using multimodal physiological data"
+        notes:
+          - ① Developed agent-guided cognitive restructuring, behavioral interventions and automated sleep improvement features for a digital CBT-I product for people with chronic insomnia. Combined PPG and IMU signals with contactless monitoring data from millimeter-wave radar.
+          - ② Extended the PHA (ReAct) architecture. Statically registered tools from multiple data engines and managed them through the DSML protocol. Used weighted sampling to retrieve and combine long-term memory (baselines, historical deviations, RAG matches and longitudinal sleep diaries) with short-term context from recent sleep diary entries. Used external offline cold storage for archived data.
+          - ③ Defined the product’s content requirements by reviewing the literature, authoritative guidelines and their interpretations. Used the agent to deliver sleep recommendations, support insomnia subtype diagnosis and guide behavioral interventions in user-facing workflows designed to support adherence.
+    - date: "2026"
+      zh:
+        title: "AgenticCardiacAuto: 工具调用增强的CMR结构化报告生成"
+        notes:
+          - ①构建面向心脏磁共振影像的agentic VLM报告生成框架，通过“两阶段 SFT + Agent tool-use 后训练”策略提升模型的结构化报告生成、数值grounding 与自动校正能力。
+          - ②第一阶段基于CMR 影像-结构化报告成对数据进行SFT，使模型学习报告框架、解剖结构描述和关键指标生成；
+          - ③第二阶段构建 CMR-tool call-报告修正轨迹数据，采用DPO偏好学习继续训练模型识别需测量的解剖/功能指标，并调用房室径线、室间隔厚度、心功能参数等测量工具，实现智能体自动调用工具的recheck与最终报告生成。
+          - ④在独立测试集上，该系统生成报告保持较好的结构完整性，11项核心参数与真实世界报告一致性最高达到0.971。
+      en:
+        title: "AgenticCardiacAuto: Structured cardiac MRI reporting with tool use"
+        notes:
+          - ① Built an agentic vision-language model framework for cardiac magnetic resonance (CMR) reporting. Used a two-stage strategy combining supervised fine-tuning and post-training for agent tool use to improve structured report generation, numerical grounding and automatic correction.
+          - ② In the first stage, fine-tuned the model on paired CMR images and structured reports so it could learn the report format, describe anatomical structures and generate key measurements.
+          - ③ In the second stage, built training trajectories linking CMR images, tool calls and report corrections. Continued training with DPO so the model could identify which anatomical and functional parameters required measurement and call tools to measure atrial and ventricular dimensions, interventricular septal thickness and cardiac function. The agent automatically rechecked the measurements with these tools before generating the final report.
+          - ④ On an independent test set, the generated reports retained a high degree of structural completeness. Across 11 core parameters, agreement with real-world clinical reports reached a maximum of 0.971.
+    - date: "2024"
+      zh:
+        title: "VMD: 跨模态视觉语言知识蒸馏增强MRI颈动脉斑块易损诊断"
+        notes:
+          - ①构建面向磁共振的教师-学生辅助诊断网络，结合变分蒸馏策略与对比学习相似性分析从图像-文本多模态教师提升单模态图像诊断网络对颈动脉斑块的风险诊断能力。
+          - ②在独立测试集中实现诊断ACC提升>1%，ROC提升>3%。
+      en:
+        title: "VMD: Cross-modal vision-language knowledge distillation for diagnosing carotid plaque vulnerability on MRI"
+        notes:
+          - ① Built a teacher–student network for MRI-assisted diagnosis. Combined variational distillation with similarity analysis based on contrastive learning to transfer knowledge from a multimodal image-text teacher and improve an image-only model’s ability to assess carotid plaque risk.
+          - ② On an independent test set, diagnostic accuracy (ACC) improved by >1% and the ROC metric by >3%.
+
+- id: papers
+  heading: { en: Research papers, zh: 科研论文 }
+  rows:
+    - title: Agentic Tool-Augmented Foundation Model for Quantitatively Grounded Cardiac MRI Report Generation
+      lang: en
+      authors: "<strong>Bo Cao</strong><sup>1</sup>, Yining Wang, et al."
+      label: { en: JCMR (JCR Q1) · Under review, zh: JCMR（JCR Q1）· 在审 }
+    - title: Hierarchical Cross-Modal Fusion with Modality-Specific Training Paradigms for High-Precision Non-Invasive Aging Assessment
+      lang: en
+      authors: "Yihang Wu, <strong>Bo Cao</strong><sup>2</sup>, et al."
+      url: https://papers.miccai.org/miccai-2026/0459-Paper2578.html
+      label: MICCAI 2026
+    - title: "Deep Learning Radiomics Signature from Multicontrast MRI for Automated Identification of Symptomatic Carotid Plaques: A Multicenter Study"
+      lang: en
+      authors: "Qun Gai<sup>1</sup>, Jinglin Zhou<sup>1</sup>, Yue Zhang<sup>1</sup>, <strong>Bo Cao</strong><sup>2</sup>, et al."
+      url: https://www.ajnr.org/content/47/5/1212
+      label: AJNR (JCR Q1)
+    - title: Variational multimodal distillation for diagnosing plaque vulnerability in carotid 3D MRI
+      lang: en
+      authors: "<strong>Bo Cao</strong><sup>1</sup>, Fan Yu, et al."
+      url: https://adsmi-miccai.github.io/
+      label: MICCAI Workshop 2024
+    - title: Enriched text-guided variational multimodal knowledge distillation network (VMD) for automated diagnosis of plaque vulnerability in 3D carotid artery MRI
+      lang: en
+      authors: "<strong>Bo Cao</strong><sup>1</sup>, Fan Yu, et al."
+      url: https://arxiv.org/abs/2509.11924
+      label: arXiv 2025
+    - title:
+        en: Advances in deep learning for correction of head, neck and coronary MR angiography
+        zh: 基于深度学习校正头颈部动脉和冠状动脉MR血管成像研究进展
+      authors:
+        zh: "<strong>曹波</strong><sup>1</sup>，卢洁"
+        en: "<strong>Bo Cao</strong><sup>1</sup>, Jie Lu"
+      label: { en: Chinese Journal of Medical Imaging Technology, zh: 中国医学影像技术 }
+    - title:
+        en: Research Progress of Multimodal Large Language Models in Cardiac Magnetic Resonance Imaging
+        zh: 多模态大模型在心脏磁共振影像中的研究进展
+      authors:
+        zh: "<strong>曹波</strong><sup>1</sup>，陆敏杰"
+        en: "<strong>Bo Cao</strong><sup>1</sup>, Minjie Lu"
+      url: https://www.sinomed.ac.cn/article.do?ui=2026232734
+      label: { en: Chinese Journal of Medical Imaging, zh: 中国医学影像学杂志 }
+
+- id: patents
+  heading: { en: Patents and book contributions, zh: 专利与专著 }
+  rows:
+    - title:
+        en: Agent-based method, system, device and storage medium for fully automated structured report generation and quality control
+        zh: 一种基于智能体的全自动结构化报告生成及质量控制方法、系统、设备及存储介质
+      authors:
+        zh: "陆敏杰，<strong>曹波</strong>，周笛"
+        en: "Minjie Lu, <strong>Bo Cao</strong>, Di Zhou"
+      label: { en: Patent application, zh: 专利申请 }
+    - title:
+        en: "Medical image generation method, apparatus, computer equipment and storage medium. ZL 2024 10237366.4 [P]. 1 October 2024"
+        zh: "医学图像生成方法、装置、计算机设备和存储介质。ZL 2024 10237366.4 [P]. 2024.10.1"
+      authors:
+        zh: "卢洁，於帆，张森皓，冯萌萌，孙赫屿，<strong>曹波</strong>"
+        en: "Jie Lu, Fan Yu, Senhao Zhang, Mengmeng Feng, Heyu Sun, <strong>Bo Cao</strong>"
+      label: { en: Patent granted, zh: 专利授权 }
+    - title:
+        en: "Medical Image Processing and Analysis with Artificial Intelligence [M]. Contributors include Bo Cao and Fan Fu. Peking University Medical Press."
+        zh: "《医学影像人工智能处理和分析》[M]。曹波，傅帆等，北京大学医学出版社"
+      authors: { zh: "卢洁，黄靖，孙洪赞", en: "Jie Lu, Jing Huang, Hongzan Sun" }
+      label: { en: Published, zh: 出版 }
+
+- id: research
+  heading: { en: Ongoing research projects, zh: 在研项目 }
+  rows:
+    - title:
+        en: University Basic Research Fund · A system based on large model agents for structured CMR report generation and quality control
+        zh: 校基科费 · 基于大模型智能体的CMR结构化报告生成与质控系统
+      label: { en: Project lead · 2026, zh: 主持 · 2026 }
+    - title:
+        en: Major Project of the National Natural Science Foundation of China · Precision diagnosis and development of a multidimensional early warning model for risk in hypertrophic cardiomyopathy
+        zh: 国自然重大 · 肥厚型心肌病的精准诊断方案与多维度危险预警模型建立
+      label: { en: Contributor · 2025, zh: 参与 · 2025 }
+    - title:
+        en: Xiong’an Special Project · Development and application of a new intelligent CT and MR angiography analysis system for atherosclerosis of the head and neck arteries
+        zh: 雄安专项 · 新型智能化头颈动脉粥样硬化CT和MR血管成像分析系统研发与应用
+      label: { en: Contributor · 2025, zh: 参与 · 2025 }

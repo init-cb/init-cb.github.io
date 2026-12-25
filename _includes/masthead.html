@@ -1,10 +1,10 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
-    <nav class="profile-nav" aria-label="Main navigation">
-      <a class="profile-nav__home" href="{{ '/#about' | relative_url }}">Bo Cao</a>
-      <ul>
+    <nav class="profile-nav" lang="en" aria-label="Main navigation">
+      <a class="profile-nav__home" href="{{ '/#about' | relative_url }}">Home</a>
+      <ul class="glass-switch">
         {% for link in site.data.navigation.main %}
-          <li><a href="{{ link.url | relative_url }}">{{ link.title }}</a></li>
+          <li><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% elsif page.layout == 'resume' and link.url == '/resume/' %} aria-current="true"{% endif %}>{{ link.title }}</a></li>
         {% endfor %}
       </ul>
     </nav>
