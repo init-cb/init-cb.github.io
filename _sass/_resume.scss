@@ -1,4 +1,4 @@
-/* The homepage and the two resumes share the same entries. */
+/* Education entries are shared with the homepage. */
 .home-page {
     .resume-heading, .resume-list li {
         display: flex;
@@ -27,21 +27,11 @@
             &:hover { background: #373732; text-decoration: none; }
         }
     }
-    #overview {
-        margin-top: 32px;
-        p { margin: 12px 0 0; text-wrap: pretty; }
-    }
     .resume-entry {
-        padding: 22px 0;
-        & + .resume-entry { border-top: 1px solid var(--rule); }
-        &:last-child { padding-bottom: 0; }
-        h3 { text-wrap: pretty; }
         p, ol { margin: 8px 0 0; }
         ol { padding-left: 1.4em; }
         li { margin: 0; }
-        li + li { margin-top: 10px; }
         li::marker { font-weight: bold; }
-        .resume-role { margin: 4px 0 10px; }
     }
     #education .resume-entry p { margin: 3px 0 0; }
     .resume-date { flex-shrink: 0; font-variant-numeric: tabular-nums; }
@@ -49,19 +39,63 @@
         margin: 0;
         padding: 0;
         list-style: none;
-        li {
-            margin: 0;
-            padding: 15px 0;
-            & + li { border-top: 1px solid var(--rule); }
-            &:last-child { padding-bottom: 0; }
-        }
+        li { margin: 0; }
         .resume-date { max-width: 13em; text-align: right; }
         .resume-authors { display: block; }
         sup { margin-left: .07em; }
     }
 }
 
-@media screen and (max-width: 740px) {
+@media screen {
+    .home-page {
+        .resume-section {
+            line-height: 1.6;
+            &:lang(zh) {
+                line-height: 1.8;
+                text-autospace: normal;
+                line-break: strict;
+            }
+            p, li { text-wrap: pretty; }
+        }
+        #overview {
+            margin-top: 44px;
+            p {
+                display: grid;
+                grid-template-columns: 9em minmax(0, 1fr);
+                gap: .2em 1em;
+                margin: 0;
+                &:lang(zh) { grid-template-columns: 6.5em minmax(0, 1fr); }
+                & + p { margin-top: 1em; }
+                > span { grid-column: 2; }
+                strong:lang(zh) { white-space: nowrap; }
+            }
+        }
+        // Keep continuation lines aligned with the text after each circled number.
+        #overview p > span:not(:only-of-type), #projects .resume-entry p {
+            padding-left: 1.25em;
+            text-indent: -1.25em;
+            &:lang(zh)::first-letter { letter-spacing: .25em; }
+        }
+        .resume-entry {
+            & + .resume-entry { margin-top: 36px; }
+            h3 { text-wrap: balance; }
+            p, ol {
+                max-width: 74ch;
+                &:lang(zh) { max-width: 39em; }
+            }
+            li + li, p + p { margin-top: .8em; }
+            .resume-role { margin: 4px 0 .65em; }
+        }
+        #education .resume-entry + .resume-entry { margin-top: 26px; }
+        .resume-list {
+            li + li { margin-top: 24px; }
+            .resume-date { width: 23%; text-wrap: balance; }
+            [lang="en"] { line-height: 1.55; }
+        }
+    }
+}
+
+@media screen and (max-width: 760px) {
     .home-page {
         .resume-heading, .resume-list li { flex-direction: column; gap: 4px; }
         .resume-header .resume-heading { align-items: stretch; gap: 20px; }
@@ -71,7 +105,12 @@
             justify-content: space-between;
             .glass-switch a, .resume-download { padding-inline: 10px; font-size: 15px; }
         }
-        .resume-list .resume-date { text-align: left; max-width: none; }
+        .resume-list .resume-date { text-align: left; width: auto; max-width: none; }
+        #overview {
+            margin-top: 36px;
+            p, p:lang(zh) { grid-template-columns: 1fr; }
+            p > span { grid-column: 1; }
+        }
     }
 }
 
@@ -97,10 +136,18 @@
         .page__content:lang(zh) { line-height: 1.6; }
         .resume-header {
             padding: 0;
-            h1 { font-size: 28pt; }
+            h1 {
+                font-size: 28pt;
+                letter-spacing: -.02em;
+                span + span { font-weight: bold; }
+                span:lang(zh) { font-size: .78em; }
+            }
             .resume-print-link { display: inline; text-decoration: none; }
         }
         .resume-section { margin-top: 16pt; }
+        #overview p { margin: 12px 0 0; text-wrap: pretty; }
+        .resume-entry + .resume-entry, .resume-list li + li { border-top: 1px solid #d8d7d2; }
+        .resume-entry:last-child, .resume-list li:last-child { padding-bottom: 0; }
         #overview { margin-top: 16pt; }
         #internships, &:lang(zh) #projects, &:lang(zh) #papers, &:lang(en) #patents {
             break-before: page;
@@ -109,7 +156,9 @@
         #internships .resume-heading { gap: 10pt; }
         #internships h3 { font-size: 12.5pt; }
         .section-heading {
+            margin: 0;
             padding-bottom: 4pt;
+            border-bottom: 1px solid $ink;
             break-after: avoid;
             h2, h2:lang(zh) { font-size: 17pt; }
             a { text-decoration: none; }
@@ -117,7 +166,7 @@
         .resume-entry {
             padding: 9pt 0;
             break-inside: avoid;
-            h3 { font-size: 13pt; }
+            h3 { font-size: 13pt; letter-spacing: normal; line-height: 1.4; text-wrap: pretty; }
             .resume-heading, .resume-role { break-after: avoid; }
             p, ol { margin-top: 5pt; }
             p, li { break-inside: avoid; }

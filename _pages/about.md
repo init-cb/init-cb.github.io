@@ -23,15 +23,15 @@ redirect_from:
 
     <div class="home-intro">
       <p>
-        I am a Ph.D. student in Biomedical Engineering at <strong>Fuwai Hospital</strong>,
-        Peking Union Medical College and the Chinese Academy of Medical Sciences,
-        advised by Prof. Minjie Lu.
+        I am a Ph.D. student in Biomedical Engineering at Fuwai&nbsp;Hospital,
+        Peking&nbsp;Union Medical College and the Chinese Academy of Medical Sciences,
+        advised by Prof.&nbsp;Minjie&nbsp;Lu.
       </p>
       <p>
-        My research focuses on <strong>multimodal medical AI</strong>, particularly vision-language
+        My research focuses on <strong>multimodal medical&nbsp;AI</strong>, particularly vision-language
         alignment, visual question answering, and quantitatively grounded report
-        generation for <strong>cardiac MRI</strong>. Previously, I studied AI in carotid MRI and
-        atherosclerosis at Xuanwu Hospital under the supervision of Prof. Jie Lu.
+        generation for cardiac&nbsp;MRI. Previously, I studied AI in carotid&nbsp;MRI and
+        atherosclerosis at Xuanwu&nbsp;Hospital under the supervision of Prof.&nbsp;Jie&nbsp;Lu.
       </p>
     </div>
 
@@ -46,80 +46,66 @@ redirect_from:
       <h2>Selected work</h2>
     </div>
 
-    <article class="work-item work-item--featured">
-      <div class="work-item__media">
-        <img
-          src="https://github.com/user-attachments/assets/3713e61e-cce9-45ec-a60b-58c346c36fa9"
-          alt="Overview of the agentic cardiac MRI report generation framework"
-          loading="lazy"
-        >
-      </div>
-      <div class="work-item__content">
-        <h3>Agentic Tool-Augmented Foundation Model for Quantitatively Grounded Cardiac MRI Report Generation</h3>
-        <p class="work-meta">RSNA 2026</p>
-        <p class="work-authors"><strong>Bo Cao</strong>, Yining Wang, Tingting Zheng, Jing Xu, Di Zhou, Minjie Lu</p>
-        <p class="work-summary">
-          We study whether tool-augmented foundation models can produce cardiac MRI
-          reports that are both fluent and quantitatively grounded.
-        </p>
-      </div>
-    </article>
-
-    <article class="work-item work-item--featured">
-      <div class="work-item__media">
-        <img
-          src="https://github.com/user-attachments/assets/9b54a466-cdfe-4457-b91e-e56b125cf70d"
-          alt="Overview of multimodal knowledge distillation for carotid MRI"
-          loading="lazy"
-        >
-      </div>
-      <div class="work-item__content">
-        <h3>
-          <a href="https://arxiv.org/abs/2509.11924">
-            Enriched text-guided variational multimodal knowledge distillation network (VMD) for automated diagnosis of plaque vulnerability in 3D carotid artery MRI
-          </a>
-        </h3>
-        <p class="work-meta">arXiv 2025</p>
-        <p class="work-authors"><strong>Bo Cao</strong>, F. Yu, M. Feng, S. Zhang, X. Meng, Y. Zhang, Z. Qian, J. Lu</p>
-        <p class="work-summary">
-          Clinical reports provide privileged semantic guidance to an image-only
-          model for automated assessment of plaque vulnerability in 3D carotid MRI.
-        </p>
-      </div>
+    <article class="work-item">
+      <h3>Agentic Tool-Augmented Foundation Model for Quantitatively Grounded Cardiac MRI Report Generation</h3>
+      <p class="work-meta">RSNA 2026</p>
+      <p class="work-authors"><strong>Bo Cao</strong>, Yining&nbsp;Wang, Tingting&nbsp;Zheng, Jing&nbsp;Xu, Di&nbsp;Zhou, Minjie&nbsp;Lu</p>
+      <p class="work-summary">
+        We study whether tool-augmented foundation models can produce cardiac MRI
+        reports that are both fluent and quantitatively grounded.
+      </p>
+      <img class="work-figure"
+        src="https://github.com/user-attachments/assets/3713e61e-cce9-45ec-a60b-58c346c36fa9"
+        alt="Overview of the agentic cardiac MRI report generation framework"
+        loading="lazy"
+      >
     </article>
 
     <article class="work-item">
-      <div class="work-item__content">
-        <h3>
-          <a href="https://papers.miccai.org/miccai-2026/0459-Paper2578.html">Hierarchical Cross-Modal Fusion with Modality-Specific Training Paradigms for High-Precision Non-Invasive Aging Assessment</a>
-        </h3>
-        <p class="work-meta">MICCAI 2026</p>
-        <p class="work-authors">Yihang Wu, Junnan Xu, Guocong Li, Shuaihan Huang, <strong>Bo Cao</strong>, Yiwen Zhang</p>
-      </div>
+      <h3>
+        <a href="https://arxiv.org/abs/2509.11924">
+          Enriched text-guided variational multimodal knowledge distillation network (VMD) for automated diagnosis of plaque vulnerability in 3D carotid artery MRI
+        </a>
+      </h3>
+      <p class="work-meta">arXiv 2025</p>
+      <p class="work-authors"><strong>Bo Cao</strong>, F.&nbsp;Yu, M.&nbsp;Feng, S.&nbsp;Zhang, X.&nbsp;Meng, Y.&nbsp;Zhang, Z.&nbsp;Qian, J.&nbsp;Lu</p>
+      <p class="work-summary">
+        Clinical reports provide privileged semantic guidance to an image-only
+        model for automated assessment of plaque vulnerability in 3D carotid MRI.
+      </p>
+      <img class="work-figure"
+        src="https://github.com/user-attachments/assets/9b54a466-cdfe-4457-b91e-e56b125cf70d"
+        alt="Overview of multimodal knowledge distillation for carotid MRI"
+        loading="lazy"
+      >
     </article>
 
     <article class="work-item">
-      <div class="work-item__content">
-        <h3>
-          <a href="https://www.ajnr.org/content/47/5/1212">
-            Deep Learning Radiomics Signature from Multicontrast MRI for Automated Identification of Symptomatic Carotid Plaques: A Multicenter Study
-          </a>
-        </h3>
-        <p class="work-meta">American Journal of Neuroradiology, 2026</p>
-        <p class="work-authors">Q. Gai<sup>†</sup>, J. Zhou<sup>†</sup>, Y. Zhang<sup>†</sup>, <strong>Bo Cao</strong>, F. Yu, M. Feng, J. Lu</p>
-      </div>
+      <h3>
+        <a href="https://papers.miccai.org/miccai-2026/0459-Paper2578.html">Hierarchical Cross-Modal Fusion with Modality-Specific Training Paradigms for High-Precision Non-Invasive Aging Assessment</a>
+      </h3>
+      <p class="work-meta">MICCAI 2026</p>
+      <p class="work-authors">Yihang&nbsp;Wu, Junnan&nbsp;Xu, Guocong&nbsp;Li, Shuaihan&nbsp;Huang, <strong>Bo Cao</strong>, Yiwen&nbsp;Zhang</p>
     </article>
 
     <article class="work-item">
-      <div class="work-item__content">
-        <h3>
-          <a href="https://adsmi-miccai.github.io/">
-            Variational Multimodal Distillation for Diagnosing Plaque Vulnerability in Carotid 3D MRI
-          </a>
-        </h3>
-        <p class="work-meta">MICCAI Workshop 2024</p>
-        <p class="work-authors"><strong>Bo Cao</strong>, F. Yu, M. Feng, Z. Qian, J. Lu</p>
-      </div>
+      <h3>
+        <a href="https://www.ajnr.org/content/47/5/1212">
+          Deep Learning Radiomics Signature from Multicontrast MRI for Automated Identification of Symptomatic Carotid Plaques: A Multicenter Study
+        </a>
+      </h3>
+      <p class="work-meta">American Journal of Neuroradiology, 2026</p>
+      <p class="work-authors">Q.&nbsp;Gai<sup>†</sup>, J.&nbsp;Zhou<sup>†</sup>, Y.&nbsp;Zhang<sup>†</sup>, <strong>Bo Cao</strong>, F.&nbsp;Yu, M.&nbsp;Feng, J.&nbsp;Lu</p>
+    </article>
+
+    <article class="work-item">
+      <h3>
+        <a href="https://adsmi-miccai.github.io/">
+          Variational Multimodal Distillation for Diagnosing Plaque Vulnerability in Carotid 3D MRI
+        </a>
+      </h3>
+      <p class="work-meta">MICCAI Workshop 2024</p>
+      <p class="work-authors"><strong>Bo Cao</strong>, F.&nbsp;Yu, M.&nbsp;Feng, Z.&nbsp;Qian, J.&nbsp;Lu</p>
     </article>
   </section>
 

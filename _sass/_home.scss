@@ -1,10 +1,10 @@
 html.home-document { font-size: 100%; }
 
 .home-page {
-    --rule: #d8d7d2;
     background: white;
-    color: #252521;
+    color: $ink;
     font: 1.125rem/1.55 $serif;
+    font-kerning: normal;
 
     #main {
         max-width: 960px;
@@ -20,11 +20,10 @@ html.home-document { font-size: 100%; }
     }
     .page__content {
         font-size: inherit;
-        &:lang(zh) { line-height: 1.8; }
         a {
-            color: $ink;
+            color: inherit;
             text-decoration-thickness: 1px;
-            text-underline-offset: .22em;
+            text-underline-offset: .2em;
             &:hover { text-decoration-thickness: 2px; }
         }
     }
@@ -36,120 +35,112 @@ html.home-document { font-size: 100%; }
         h1 {
             display: flex;
             align-items: center;
-            gap: .4em;
+            gap: .36em;
             margin: 0;
             padding: 0;
             border: 0;
-            color: $ink;
-            font: 700 3.375rem/1.15 $serif;
-            letter-spacing: -.02em;
+            font: 700 3.5rem/1.1 $serif;
+            letter-spacing: -.035em;
             span { white-space: nowrap; }
-            span:lang(zh) { font-size: .78em; letter-spacing: .04em; }
+            span:lang(zh) { font-size: .73em; letter-spacing: .055em; }
+            span + span { font-weight: 400; }
         }
     }
-    .home-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 21%;
-        column-gap: 6%;
-        row-gap: 20px;
-    }
-    .home-portrait {
-        display: block;
-        grid-area: 1 / 2 / 4 / 3;
-        align-self: center;
-        width: 100%;
-        height: auto;
-        aspect-ratio: 5 / 6;
-        object-fit: cover;
-        object-position: 46% center;
-        border-radius: 9px;
-        filter: saturate(.82);
-    }
-    .home-intro {
-        max-width: 72ch;
-        font-size: 1.1875rem;
-        p { margin: 0; text-wrap: pretty; }
-        p + p { margin-top: 14px; }
-    }
-    .profile-links {
-        display: flex;
-        gap: 24px;
-        font-weight: 500;
-    }
-    .home-section, .resume-section { margin-top: 52px; scroll-margin-top: 94px; }
+    .home-section, .resume-section { margin-top: 64px; scroll-margin-top: 100px; }
     .section-heading {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 12px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid $ink;
+        margin-bottom: 22px;
         h2 {
             margin: 0;
-            color: $ink;
-            font: 700 1.875rem/1.25 $serif;
-            letter-spacing: -.012em;
-            &:lang(zh) { font-size: 1.625rem; letter-spacing: .04em; }
+            font: 700 2rem/1.16 $serif;
+            letter-spacing: -.022em;
+            text-wrap: balance;
+            &:lang(zh) { font-size: 1.75rem; letter-spacing: .045em; }
         }
         a { flex-shrink: 0; }
     }
     h3 {
         margin: 0;
-        color: $ink;
-        font: 700 1.3125rem/1.4 $serif;
+        font: 700 1.3125rem/1.3 $serif;
+        letter-spacing: -.008em;
+        &:lang(zh) { letter-spacing: normal; }
     }
 
+    // Keep figures and venues in the same margin as the portrait.
+    .home-hero, .work-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 23%;
+        column-gap: 5%;
+    }
+    .home-hero { row-gap: 22px; }
+    .home-portrait {
+        grid-area: 2 / 2;
+        place-self: center end;
+        width: 92%;
+        height: auto;
+        aspect-ratio: 5 / 6;
+        object-fit: cover;
+        object-position: 46% center;
+        border-radius: 8px;
+        filter: saturate(.82);
+    }
+    .home-intro {
+        grid-column: 1;
+        font-size: 1.25rem;
+        line-height: 1.52;
+        p { margin: 0; text-wrap: pretty; }
+        p + p { margin-top: .8em; }
+    }
+    .profile-links {
+        display: flex;
+        gap: 24px;
+    }
     .work-item {
-        padding: 24px 0;
-        & + .work-item { border-top: 1px solid var(--rule); }
-        &:last-child { padding-bottom: 0; }
+        align-items: baseline;
+        & + .work-item { margin-top: 36px; }
         h3 {
-            margin-bottom: 8px;
             text-wrap: balance;
             a { text-decoration: none; }
             a:hover, a:focus-visible { text-decoration: underline; }
         }
-        p { margin: 0; line-height: 1.55; }
+        p { margin: 0; text-wrap: pretty; }
         .work-meta {
-            display: inline;
-            font-weight: 600;
-            &::after { content: " · "; }
+            grid-column: 2;
+            font-style: italic;
+            line-height: 1.35;
+            text-align: right;
+            text-wrap: balance;
         }
-        .work-authors { display: inline; }
-        .work-summary { margin-top: 10px; }
+        .work-authors, .work-summary { grid-column: 1; margin-top: .35em; }
+        .work-authors strong { white-space: nowrap; }
+        .work-figure {
+            grid-area: 2 / 2 / 4 / 3;
+            align-self: center;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
     }
-    .work-item--featured {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 26%;
-        align-items: center;
-        gap: 32px;
-    }
-    .work-item__media {
-        grid-area: 1 / 2;
-        img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
-    }
-
     .experience-item {
         display: grid;
         grid-template-columns: 1fr auto;
         align-items: baseline;
         gap: 4px 20px;
-        padding: 18px 0;
-        & + .experience-item { border-top: 1px solid var(--rule); }
-        &:last-child { padding-bottom: 0; }
+        & + .experience-item { margin-top: 26px; }
         h3 span {
-            font-size: 1.125rem;
-            font-weight: 400;
+            font: italic 1.125rem/1.4 $serif;
+            letter-spacing: normal;
             &::before { content: " · "; }
         }
         .experience-date { font-variant-numeric: tabular-nums; }
-        p { grid-column: 1 / -1; margin: 0; text-wrap: pretty; }
+        p { grid-column: 1 / -1; margin: 0; text-wrap: balance; }
     }
-
     .home-footer {
-        margin-top: 48px;
-        padding: 16px 0 32px;
-        border-top: 1px solid var(--rule);
+        margin-top: 56px;
+        padding-bottom: 36px;
         text-align: right;
     }
 }
@@ -157,17 +148,24 @@ html.home-document { font-size: 100%; }
 @media screen and (max-width: 760px) {
     .home-page {
         #main { padding-inline: 24px; }
+        .page__content { font-size: 1.0625rem; }
         .home-hero, .resume-header { padding-top: 28px; }
-        .home-hero { column-gap: 5%; }
-        .home-portrait { align-self: start; }
+        .home-hero { align-items: center; row-gap: 18px; }
+        .home-portrait { grid-row: 1; aspect-ratio: 1; max-width: 108px; }
+        .home-intro, .profile-links { grid-column: 1 / -1; }
+        .home-intro { max-width: 70ch; font-size: 1.125rem; }
+        .work-item {
+            display: block;
+            h3 { margin-bottom: .3em; }
+            .work-meta, .work-authors { display: inline; }
+            .work-meta::after { content: " · "; }
+            .work-figure { display: block; max-width: 360px; margin: 16px auto 0; }
+        }
         .experience-item h3 span {
             display: block;
             font-size: 1.0625rem;
             &::before { content: none; }
         }
-        .page__content { font-size: 1.0625rem; }
-        .home-intro { font-size: 1.125rem; }
-        .work-item--featured { gap: 20px; }
     }
 }
 
@@ -176,16 +174,15 @@ html.home-document { font-size: 100%; }
         #main { padding-inline: 20px; }
         .home-hero, .resume-header {
             padding-top: 20px;
-            h1 { font-size: clamp(2rem, 10vw, 2.75rem); gap: .32em; }
+            h1 { font-size: clamp(2rem, 10vw, 2.75rem); }
         }
-        .home-hero { grid-template-columns: minmax(0, 1fr) 22%; align-items: center; }
-        .home-portrait { grid-row: 1; aspect-ratio: 1; }
-        .home-intro, .profile-links { grid-column: 1 / -1; }
-        .home-section, .resume-section { margin-top: 36px; }
-        .section-heading h2 { font-size: 1.625rem; }
-        h3 { font-size: 1.125rem; }
-        .work-item--featured { display: flex; flex-direction: column-reverse; align-items: start; }
-        .work-item__media { width: 100%; max-width: 360px; }
+        .home-section, .resume-section { margin-top: 44px; }
+        .section-heading {
+            margin-bottom: 16px;
+            h2, h2:lang(zh) { font-size: 1.625rem; }
+        }
+        h3 { font-size: 1.1875rem; }
+        .work-item + .work-item { margin-top: 28px; }
         .experience-item { grid-template-columns: 1fr; }
     }
 }
