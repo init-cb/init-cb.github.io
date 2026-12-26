@@ -1,7 +1,7 @@
 # main links links
 main:
-  - title: "Resume"
-    url: "/resume/"
+  # - title: "Resume"
+  #   url: "/resume/"
 
   - title: "Work"
     url: "/#selected-work"

@@ -54,6 +54,7 @@
     - date: "2026.09 – 2026.11"
       home:
         company: Anker Innovations
+        logo: anker
         role: Algorithm Engineering Intern
         focus: Evaluated a sleep coaching agent and distilled physiological signal models for wearables.
       zh:
@@ -71,6 +72,7 @@
     - date: "2026.01 – 2026.06"
       home:
         company: Keya Medical
+        logo: keya
         role: Algorithm Engineering Intern
         focus: Worked on coronary artery segmentation and CT-FFR prediction from 3D scans.
       zh:
@@ -88,6 +90,7 @@
     - date: "2025.05 – 2025.09"
       home:
         company: TowardPi
+        logo: towardpi
         role: LLM Algorithm Engineering Intern
         focus: Deployed vision-language models on clinical devices and refined an ophthalmology assistant.
       zh:
@@ -107,6 +110,7 @@
     - date: "2023.09 – 2024.03"
       home:
         company: United Imaging Research
+        logo: united-imaging
         role: Algorithm Engineering Intern
         focus: Used multimodal knowledge distillation to assess carotid plaque vulnerability on MRI.
       zh:

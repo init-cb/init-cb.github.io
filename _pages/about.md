@@ -13,13 +13,10 @@ redirect_from:
 <div class="home-shell">
   <header class="home-hero" id="about">
     <h1><span lang="en">Bo Cao</span> <span lang="zh-CN">曹波</span></h1>
-    <img
-      class="home-portrait"
-      src="{{ '/images/android-chrome-512x512.png' | relative_url }}"
-      alt="Portrait of Bo Cao"
-      width="176"
-      height="212"
-    >
+    <button type="button" class="portrait-stack" disabled>
+      <img src="{{ '/images/bo-cao-lake.webp' | relative_url }}" alt="Bo Cao on a boat on a mountain lake" width="768" height="1152" draggable="false" fetchpriority="high">
+      <img src="{{ '/images/bo-cao-city.webp' | relative_url }}" alt="Bo Cao in a city square" width="512" height="512" draggable="false">
+    </button>
 
     <div class="home-intro">
       <p>
@@ -113,10 +110,20 @@ redirect_from:
     <div class="section-heading">
       <h2 id="experience-heading">Experience</h2>
     </div>
+    <!-- The supplied PNGs have 50% maximum opacity. Restore their ink on white. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="logo-opacity">
+        <feComponentTransfer><feFuncA type="linear" slope="2" /></feComponentTransfer>
+      </filter>
+    </svg>
     {% assign internships = site.data.resume | where: 'id', 'internships' | first %}
     {% for internship in internships.items %}
       <article class="experience-item">
-        <h3>{{ internship.home.company }} <span>{{ internship.home.role }}</span></h3>
+        <div class="experience-heading">
+          <h3>{{ internship.home.company }}</h3>
+          <span>{{ internship.home.role }}</span>
+        </div>
+        <img class="company-logo company-logo--{{ internship.home.logo }}" src="{{ '/images/companies/' | append: internship.home.logo | append: '.png' | relative_url }}" alt="" loading="lazy">
         <span class="experience-date">{{ internship.date }}</span>
         <p>{{ internship.home.focus }}</p>
       </article>

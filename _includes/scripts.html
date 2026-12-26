@@ -1,4 +1,7 @@
 <script src="{{ '/assets/js/main.min.js' | relative_url }}"></script>
+{% if page.url == '/' %}
+  <script src="{{ '/assets/js/portraits.js' | relative_url }}" defer></script>
+{% endif %}
 
 {% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
 {% if content contains 'total_cit' or content contains 'show_paper_citations' %}
